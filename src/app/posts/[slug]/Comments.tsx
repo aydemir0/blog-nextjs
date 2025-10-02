@@ -1,11 +1,8 @@
-// src/app/posts/[slug]/Comments.tsx
-
-'use client'; // Bu bileşenin bir Client Component olduğunu belirtir
+'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-// Yorum verisinin tipini tanımlayalım
 interface Comment {
     id: number;
     author: string;
@@ -14,7 +11,6 @@ interface Comment {
     post_id: number;
 }
 
-// Bileşenin alacağı props'ları tanımlayalım
 interface CommentsProps {
     initialComments: Comment[];
     postId: number;
@@ -22,7 +18,7 @@ interface CommentsProps {
 
 export default function Comments({ initialComments, postId }: CommentsProps) {
     const router = useRouter();
-    const [comments, setComments] = useState<Comment[]>(initialComments);
+    const [comments] = useState<Comment[]>(initialComments); // setComments kaldırıldı
     const [newCommentAuthor, setNewCommentAuthor] = useState('');
     const [newCommentContent, setNewCommentContent] = useState('');
     const [error, setError] = useState('');
@@ -38,9 +34,7 @@ export default function Comments({ initialComments, postId }: CommentsProps) {
         try {
             const res = await fetch(`http://127.0.0.1:8000/posts/${postId}/comments/`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     author: newCommentAuthor,
                     content: newCommentContent,
@@ -51,25 +45,19 @@ export default function Comments({ initialComments, postId }: CommentsProps) {
                 throw new Error('Yorum gönderilemedi.');
             }
 
-            // Formu temizle
             setNewCommentAuthor('');
             setNewCommentContent('');
             setError('');
-            
-            // Yorum listesini yenilemek için sayfayı yeniden yükle
             router.refresh();
 
-       // ...
-} catch (err) {
-    setError((err as Error).message);
-}
+        } catch (err) {
+            setError((err as Error).message); // ':any' tipi kaldırıldı
+        }
     };
 
     return (
         <div className="mt-12 pt-8 border-t">
             <h2 className="text-2xl font-bold mb-6">Yorumlar ({comments.length})</h2>
-
-            {/* Yorum Ekleme Formu */}
             <div className="mb-8 p-4 border rounded-lg bg-gray-50">
                 <h3 className="text-lg font-semibold mb-2">Yorum Bırak</h3>
                 <form onSubmit={handleSubmit}>
@@ -97,9 +85,6 @@ export default function Comments({ initialComments, postId }: CommentsProps) {
                     </button>
                 </form>
             </div>
-
-
-            {/* Mevcut Yorumlar Listesi */}
             <div className="space-y-6">
                 {comments.map((comment) => (
                     <div key={comment.id} className="p-4 border rounded-lg shadow-sm">
