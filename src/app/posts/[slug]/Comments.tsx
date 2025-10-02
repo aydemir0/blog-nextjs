@@ -59,9 +59,10 @@ export default function Comments({ initialComments, postId }: CommentsProps) {
             // Yorum listesini yenilemek için sayfayı yeniden yükle
             router.refresh();
 
-        } catch (err: any) {
-            setError(err.message);
-        }
+       // ...
+} catch (err) {
+    setError((err as Error).message); // err'in bir Error objesi olduğunu belirtmek daha iyidir
+}
     };
 
     return (
