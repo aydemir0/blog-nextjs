@@ -61,7 +61,7 @@ export default function Comments({ initialComments, postId }: CommentsProps) {
 
        // ...
 } catch (err) {
-    setError((err as Error).message); // err'in bir Error objesi olduğunu belirtmek daha iyidir
+    setError((err as Error).message);
 }
     };
 
